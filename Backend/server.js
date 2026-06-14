@@ -50,6 +50,12 @@ initDb()
     });
   })
   .catch((error) => {
-    console.error('Failed to initialize database:', error.message);
+    console.error('Failed to initialize database:', {
+      message: error.message,
+      code: error.code,
+      errno: error.errno,
+      sqlState: error.sqlState,
+      sqlMessage: error.sqlMessage
+    });
     process.exit(1);
   });
