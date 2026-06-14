@@ -1,0 +1,81 @@
+symptoms,specialization
+"chest pain,shortness of breath,fatigue",Cardiologist
+"palpitations,dizziness,chest tightness",Cardiologist
+"high blood pressure,headache,shortness of breath",Cardiologist
+"left arm pain,sweating,chest pressure",Cardiologist
+"irregular heartbeat,weakness,breathlessness",Cardiologist
+"ankle swelling,rapid heartbeat,tiredness",Cardiologist
+"heartburn like chest pain,nausea,sweating",Cardiologist
+"fainting,chest discomfort,palpitations",Cardiologist
+"shortness of breath while walking,leg swelling,fatigue",Cardiologist
+"pressure in chest,jaw pain,cold sweat",Cardiologist
+"headache,dizziness,memory loss",Neurologist
+"seizures,confusion,loss of consciousness",Neurologist
+"numbness,tingling,weakness",Neurologist
+"migraine,light sensitivity,nausea",Neurologist
+"tremors,stiff muscles,slow movement",Neurologist
+"blurred vision,loss of balance,headache",Neurologist
+"speech difficulty,facial drooping,arm weakness",Neurologist
+"neck pain,shooting arm pain,tingling",Neurologist
+"memory problems,confusion,behavior changes",Neurologist
+"vertigo,dizziness,coordination problems",Neurologist
+"skin rash,itching,redness",Dermatologist
+"acne,pimples,oily skin",Dermatologist
+"dry skin,scaling,itching",Dermatologist
+"hives,swelling,itchy welts",Dermatologist
+"hair loss,scalp itching,patches",Dermatologist
+"dark spots,skin discoloration,melasma",Dermatologist
+"eczema,red patches,cracked skin",Dermatologist
+"fungal infection,ring rash,itching",Dermatologist
+"mole changes,bleeding spot,skin growth",Dermatologist
+"sunburn,blisters,skin pain",Dermatologist
+"joint pain,swelling,stiffness",Orthopedic
+"back pain,limited movement,muscle spasm",Orthopedic
+"knee pain,walking difficulty,swelling",Orthopedic
+"shoulder pain,restricted motion,weakness",Orthopedic
+"fracture,bone pain,bruising",Orthopedic
+"neck stiffness,arm pain,numbness",Orthopedic
+"hip pain,limping,stiffness",Orthopedic
+"sports injury,sprain,swelling",Orthopedic
+"arthritis,joint stiffness,morning pain",Orthopedic
+"heel pain,foot swelling,difficulty walking",Orthopedic
+"fever,cold,cough",General Physician
+"sore throat,runny nose,body ache",General Physician
+"stomach pain,vomiting,diarrhea",General Physician
+"fatigue,low grade fever,weakness",General Physician
+"headache,fever,chills",General Physician
+"cough,phlegm,breathing discomfort",General Physician
+"loss of appetite,nausea,tiredness",General Physician
+"body pain,cold symptoms,sneezing",General Physician
+"mild fever,rash,weakness",General Physician
+"general weakness,dizziness,dehydration",General Physician
+"high blood sugar,frequent urination,weight loss",Diabetologist
+"excessive thirst,tiredness,blurred vision",Diabetologist
+"slow wound healing,high glucose,skin infections",Diabetologist
+"tingling feet,numbness,high blood sugar",Diabetologist
+"sudden hunger,sweating,shaking",Diabetologist
+"weight gain,insulin resistance,fatigue",Diabetologist
+"frequent infections,thirst,urination",Diabetologist
+"diabetes follow up,high hba1c,weakness",Diabetologist
+"burning feet,night urination,dry mouth",Diabetologist
+"gestational diabetes,high sugar,pregnancy",Diabetologist
+"ear pain,hearing loss,throat pain",ENT Specialist
+"sinus pressure,nasal blockage,headache",ENT Specialist
+"sore throat,hoarse voice,difficulty swallowing",ENT Specialist
+"ringing ears,dizziness,hearing trouble",ENT Specialist
+"tonsil swelling,fever,throat pain",ENT Specialist
+"nose bleeding,nasal dryness,congestion",ENT Specialist
+"ear discharge,ear itching,pain",ENT Specialist
+"allergic sneezing,runny nose,itchy eyes",ENT Specialist
+"voice change,throat irritation,cough",ENT Specialist
+"blocked ear,fullness,hearing reduction",ENT Specialist
+"anxiety,depression,mood swings",Psychiatrist
+"panic attacks,rapid heartbeat,fear",Psychiatrist
+"insomnia,stress,overthinking",Psychiatrist
+"sadness,loss of interest,fatigue",Psychiatrist
+"irritability,anger outbursts,restlessness",Psychiatrist
+"obsessive thoughts,repeated actions,anxiety",Psychiatrist
+"trauma nightmares,flashbacks,avoidance",Psychiatrist
+"poor concentration,hyperactivity,impulsiveness",Psychiatrist
+"hallucinations,paranoia,confusion",Psychiatrist
+"eating problems,body image worry,mood changes",Psychiatrist

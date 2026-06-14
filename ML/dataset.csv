@@ -1,0 +1,25 @@
+symptoms,specialization
+"fever,cough,sore throat",General Physician
+"fever,headache,fatigue",General Physician
+"cough,fever,headache",General Physician
+"sore throat,ear pain,fever",General Physician
+"chest pain,shortness of breath",Cardiologist
+"chest pain,dizziness,fatigue",Cardiologist
+"shortness of breath,chest pain,fatigue",Cardiologist
+"chest pain,headache,dizziness",Cardiologist
+"skin rash,itching",Dermatologist
+"skin rash,fever",Dermatologist
+"itching,skin rash,fatigue",Dermatologist
+"skin rash,headache",Dermatologist
+"stomach pain,vomiting",Gastroenterologist
+"stomach pain,nausea,vomiting",Gastroenterologist
+"nausea,vomiting,fatigue",Gastroenterologist
+"stomach pain,fever,nausea",Gastroenterologist
+"ear pain,dizziness",ENT Specialist
+"ear pain,sore throat,dizziness",ENT Specialist
+"sore throat,ear pain,headache",ENT Specialist
+"dizziness,ear pain,nausea",ENT Specialist
+"joint pain,back pain",Orthopedic
+"back pain,fatigue",Orthopedic
+"joint pain,dizziness",Orthopedic
+"back pain,joint pain,fatigue",Orthopedic
