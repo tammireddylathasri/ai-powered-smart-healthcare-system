@@ -6,8 +6,12 @@ const databaseName = process.env.DB_NAME || 'smart_healthcare';
 
 const serverConfig = {
   host: process.env.DB_HOST || 'localhost',
+  port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || 'root'
+  password: process.env.DB_PASSWORD || 'root',
+  ...(process.env.DB_SSL === 'true'
+    ? { ssl: { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' } }
+    : {})
 };
 
 const pool = mysql.createPool({
