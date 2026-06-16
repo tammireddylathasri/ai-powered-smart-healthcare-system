@@ -94,11 +94,23 @@ DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_NAME=smart_healthcare
+DB_CREATE_DATABASE=true
 JWT_SECRET=replace_with_a_long_random_secret
 ML_API_URL=http://localhost:8000/predict
 GEMINI_API_KEY=your_gemini_api_key
 OPENAI_API_KEY=your_openai_api_key
 ```
+
+For Render or another hosted Node service, use a public MySQL connection URL instead of
+Railway's private `mysql.railway.internal` host:
+
+```env
+DATABASE_URL=mysql://user:password@host:port/database
+DB_CREATE_DATABASE=false
+```
+
+If you keep separate DB variables, set `DB_HOST` to the public MySQL host and set
+`DB_CREATE_DATABASE=false` when the database already exists.
 
 Backend APIs:
 

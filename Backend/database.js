@@ -2,17 +2,48 @@ const mysql = require('mysql2/promise');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
-const databaseName = process.env.DB_NAME || 'smart_healthcare';
+const connectionUrl = process.env.DATABASE_URL || process.env.MYSQL_URL || process.env.MYSQL_PUBLIC_URL;
 
-const serverConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || 'root',
-  ...(process.env.DB_SSL === 'true'
+function sslConfig(searchParams = new URLSearchParams()) {
+  const sslMode = searchParams.get('ssl') || searchParams.get('sslmode');
+  const sslEnabled = process.env.DB_SSL === 'true' || sslMode === 'true' || sslMode === 'required';
+
+  return sslEnabled
     ? { ssl: { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' } }
-    : {})
-};
+    : {};
+}
+
+function configFromUrl(urlValue) {
+  const url = new URL(urlValue);
+
+  return {
+    host: url.hostname,
+    port: Number(url.port || 3306),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    database: decodeURIComponent(url.pathname.replace(/^\//, '')),
+    connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT || 10000),
+    ...sslConfig(url.searchParams)
+  };
+}
+
+function configFromEnv() {
+  return {
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || 'root',
+    connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT || 10000),
+    ...sslConfig()
+  };
+}
+
+const baseConfig = connectionUrl ? configFromUrl(connectionUrl) : configFromEnv();
+const databaseName = baseConfig.database || process.env.DB_NAME || 'smart_healthcare';
+const shouldCreateDatabase = !connectionUrl && process.env.DB_CREATE_DATABASE !== 'false';
+const serverConfig = shouldCreateDatabase
+  ? baseConfig
+  : { ...baseConfig, database: databaseName };
 
 const pool = mysql.createPool({
   ...serverConfig,
@@ -48,8 +79,10 @@ async function ensureColumn(connection, tableName, columnName, definition) {
 async function initDb() {
   const connection = await mysql.createConnection(serverConfig);
   try {
-    await connection.query(`CREATE DATABASE IF NOT EXISTS \`${databaseName}\``);
-    await connection.query(`USE \`${databaseName}\``);
+    if (shouldCreateDatabase) {
+      await connection.query(`CREATE DATABASE IF NOT EXISTS \`${databaseName}\``);
+      await connection.query(`USE \`${databaseName}\``);
+    }
 
     await connection.query(`
       CREATE TABLE IF NOT EXISTS Users (
